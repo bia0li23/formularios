@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FICE - Feira de Iniciação Científica e Extensão</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>FICE</h1>
+        <p>Feira de Iniciação Científica e Extensão - IFC Campus Videira</p>
+    </header>
+
+    <main>
+
+        <section class="formulario">
+            <h2 id="tituloFormulario">Cadastrar Trabalho</h2>
+
+            <form id="formTrabalho">
+
+                <input type="hidden" id="id">
+
+                <div class="campo">
+                    <label for="titulo">Título do trabalho:</label>
+                    <input
+                        type="text"
+                        id="titulo"
+                        name="titulo"
+                        required
+                        minlength="3"
+                        placeholder="Digite o título do trabalho"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="autor">Nome do autor principal:</label>
+                    <input
+                        type="text"
+                        id="autor"
+                        name="autor"
+                        required
+                        minlength="3"
+                        placeholder="Digite o nome do autor"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="email">E-mail do autor:</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        placeholder="exemplo@email.com"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="area">Área/Curso:</label>
+                    <input
+                        type="text"
+                        id="area"
+                        name="area"
+                        required
+                        placeholder="Digite a área ou curso"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="modalidade">Modalidade:</label>
+                    <select id="modalidade" name="modalidade" required>
+                        <option value="">Selecione uma modalidade</option>
+                        <option value="Iniciação Científica">
+                            Iniciação Científica
+                        </option>
+                        <option value="Extensão">
+                            Extensão
+                        </option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="data">Data de apresentação:</label>
+                    <input
+                        type="date"
+                        id="data"
+                        name="data"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="resumo">Resumo do trabalho:</label>
+                    <textarea
+                        id="resumo"
+                        name="resumo"
+                        required
+                        minlength="10"
+                        rows="6"
+                        placeholder="Digite o resumo do trabalho"
+                    ></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="autores">Nome dos demais autores:</label>
+                    <input
+                        type="text"
+                        id="autores"
+                        name="autores"
+                        placeholder="Digite os nomes dos demais autores"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="arquivo">Arquivo do trabalho (PDF):</label>
+                    <input
+                        type="file"
+                        id="arquivo"
+                        name="arquivo"
+                        accept=".pdf,application/pdf"
+                        required
+                    >
+                    <small id="arquivoAtual"></small>
+                </div>
+
+                <div class="botoes">
+                    <button type="submit" id="btnSalvar">
+                        Cadastrar Trabalho
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btnCancelar"
+                        class="cancelar"
+                        onclick="cancelarEdicao()"
+                        hidden
+                    >
+                        Cancelar
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="lista">
+            <h2>Trabalhos Inscritos</h2>
+
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Autor principal</th>
+                            <th>E-mail</th>
+                            <th>Área/Curso</th>
+                            <th>Modalidade</th>
+                            <th>Data</th>
+                            <th>Demais autores</th>
+                            <th>Arquivo</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaTrabalhos">
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="mensagemVazia">
+                Nenhum trabalho cadastrado.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>FICE - IFC Campus Videira</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
